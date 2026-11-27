@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صلّوا على النبي ﷺ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, devotional, warm — few hues, fine detail, air
+   IDEA: a misbaha — every tap slides one bead along a 33-bead string
+   PICTURE: a large ring of glass-and-brass beads with the count at its heart; the whole ring is the button
+   COLOUR and TYPE: Green Dome green ground, marble ivory text, brass accent; Amiri for the salawat, IBM Plex Sans Arabic for the UI
+   LAYOUT: one phone screen — phrase, ring, status, goal chips, totals, hadith; same column at every width */
+:root{color-scheme:dark;--bg:#0d4334;--ink:#f4efe3;--mute:#b9cbbf;--brass:#d8b45a;--line:rgba(244,239,227,.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(120% 60% at 50% 0%,#17664f 0%,rgba(23,102,79,0) 62%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f4efe3' stroke-opacity='.05'%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E"),var(--bg)}
+.wrap{max-width:520px;margin:0 auto;padding:clamp(22px,5vw,40px) 18px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.day{margin:0;font-size:15px;font-weight:500;color:var(--brass)}
+.phrase{margin:0;font:700 clamp(30px,8.6vw,46px)/1.35 Amiri,serif;text-wrap:balance}
+.ring{position:relative;width:min(86vw,380px);aspect-ratio:1;margin-top:4px;border:0;padding:0;border-radius:50%;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-content:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:filter .4s}
+.ring:focus-visible{outline:2px solid var(--brass);outline-offset:6px}
+.ring:active .disc{transform:scale(.975)}
+.ring.done svg{filter:drop-shadow(0 0 22px rgba(216,180,90,.5))}
+.disc{transform-box:fill-box;transform-origin:center;transition:transform .08s}
+.count{position:relative;font:700 clamp(64px,19vw,96px)/1 "IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.of{position:relative;display:block;margin-top:8px;font-size:15px;color:var(--mute)}
+.hint{position:relative;display:block;margin-top:2px;font-size:13px;color:var(--mute);opacity:.8}
+.b{transform-box:fill-box;transform-origin:center}
+.b.pop{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:scale(1.4)}100%{transform:scale(1)}}
+.sh{fill:#03170f;opacity:.5}
+.string{fill:none;stroke:rgba(216,180,90,.35);stroke-width:1.5}
+.track{fill:none;stroke:var(--line);stroke-width:4}
+.arc{fill:none;stroke:var(--brass);stroke-width:4;stroke-linecap:round;stroke-dasharray:1156.1;stroke-dashoffset:1156.1;transition:stroke-dashoffset .25s,opacity .2s}
+.msg{margin:0;min-height:1.6em;font-size:16px;color:var(--ink)}
+.goals,.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lbl{width:100%;margin:4px 0 0;font-size:13px;color:var(--mute)}
+button.chip,button.ghost{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:rgba(244,239,227,.05);color:var(--ink);font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;touch-action:manipulation}
+button.chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#2b1f07}
+button.ghost{background:none}
+button.ghost.warn{border-color:#e7a07e;color:#f6c6ad}
+button.chip:focus-visible,button.ghost:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:360px;margin:6px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.totals div{padding:12px 8px}
+.totals div+div{border-inline-start:1px solid var(--line)}
+.totals dt{font-size:13px;color:var(--mute)}
+.totals dd{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hadith{margin:8px 0 0;max-width:30em;font:400 20px/1.7 Amiri,serif;color:var(--ink)}
+.hadith cite{display:block;font:400 13px/1.5 "IBM Plex Sans Arabic",sans-serif;font-style:normal;color:var(--mute)}
+.note{margin:0;font-size:13px;color:var(--mute);opacity:.85}
+@media(prefers-reduced-motion:reduce){.b.pop{animation:none}.arc,.disc,.ring svg{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="day" id="day">أكثروا من الصلاة على النبي ﷺ</p>
+  <h1 class="phrase">اللّهمّ صلِّ وسلِّم على نبيّنا محمد</h1>
+
+  <button class="ring" id="tap" type="button" aria-label="اضغط مع كل صلاة على النبي">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="g1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#dcb65c"/><stop offset="1" stop-color="#7d5a1c"/></radialGradient>
+        <radialGradient id="g0" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#5f9a84"/><stop offset=".5" stop-color="#1d5a47"/><stop offset="1" stop-color="#0a2c22"/></radialGradient>
+        <radialGradient id="dg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1a6b53"/><stop offset="1" stop-color="#0a372a"/></radialGradient>
+      </defs>
+      <circle class="disc" cx="200" cy="200" r="120" fill="url(#dg)" stroke="rgba(244,239,227,.12)"/>
+      <circle class="track" cx="200" cy="200" r="184"/>
+      <circle class="arc" id="arc" cx="200" cy="200" r="184" transform="rotate(-90 200 200)"/>
+      <circle class="string" cx="200" cy="200" r="150"/>
+      <g id="beads"></g>
+      <ellipse class="sh" cx="200" cy="53" rx="11" ry="19"/>
+      <ellipse cx="200" cy="50" rx="11" ry="19" fill="url(#g1)"/>
+      <circle cx="200" cy="27" r="4.5" fill="url(#g1)"/>
+    </svg>
+    <span class="count" id="count">٠</span>
+    <span class="of" id="of">من ١٠٠</span>
+    <span class="hint">اضغط مع كل صلاة</span>
+  </button>
+
+  <p class="msg" id="msg" role="status" aria-live="polite">صلِّ على النبي ﷺ واضغط على المسبحة</p>
+
+  <div class="goals" role="group" aria-label="الهدف">
+    <p class="lbl">الهدف</p>
+    <button class="chip" type="button" data-g="33">٣٣</button>
+    <button class="chip" type="button" data-g="100">١٠٠</button>
+    <button class="chip" type="button" data-g="1000">١٠٠٠</button>
+    <button class="chip" type="button" data-g="0">بلا حد</button>
+  </div>
+
+  <div class="actions">
+    <button class="ghost" id="undo" type="button">تراجع ١</button>
+    <button class="ghost" id="reset" type="button">تصفير العدّاد</button>
+  </div>
+
+  <dl class="totals">
+    <div><dt>صلواتك اليوم</dt><dd id="today">٠</dd></div>
+    <div><dt>منذ بدأت</dt><dd id="total">٠</dd></div>
+  </dl>
+
+  <blockquote class="hadith">«مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»<cite>رواه مسلم</cite></blockquote>
+  <p class="note">عدّادك محفوظ على جهازك فقط</p>
+</main>
+
+<script>
+{
+  const fmt = new Intl.NumberFormat('ar-SA');
+  const N = 33, CX = 200, CY = 200, R = 150, BR = 12, C = 1156.1;
+  const KEY = 'salawat-counter-v1';
+  const $ = id => document.getElementById(id);
+  const tap = $('tap'), countEl = $('count'), ofEl = $('of'), arc = $('arc'), msgEl = $('msg');
+  const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const num = v => { const n = parseInt(v, 10); return Number.isFinite(n) && n >= 0 ? n : 0; };
+
+  let s = { count: 0, today: 0, total: 0, goal: 100, day: todayKey() };
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (v && typeof v === 'object') {
+      s.count = num(v.count); s.today = num(v.today); s.total = num(v.total);
+      s.goal = [0, 33, 100, 1000].includes(num(v.goal)) ? num(v.goal) : 100;
+      s.day = typeof v.day === 'string' ? v.day : todayKey();
+    }
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const rollDay = () => { if (s.day !== todayKey()) { s.day = todayKey(); s.today = 0; s.count = 0; tap.classList.remove('done'); } };
+  rollDay();
+
+  const step = 360 / (N + 2);
+  let h = '';
+  for (let i = 0; i < N; i++) {
+    const a = (-90 + step * (i + 1.5)) * Math.PI / 180;
+    const x = (CX + R * Math.cos(a)).toFixed(1), y = (CY + R * Math.sin(a)).toFixed(1);
+    h += `<circle class="sh" cx="${x}" cy="${(+y + 3).toFixed(1)}" r="${BR}"/><circle class="b" id="b${i}" cx="${x}" cy="${y}" r="${BR}" fill="url(#g0)"/>`;
+  }
+  $('beads').innerHTML = h;
+
+  const d = new Date(), wd = d.getDay();
+  if (wd === 5) $('day').textContent = 'جمعة مباركة';
+  else if (wd === 4 && d.getHours() >= 18) $('day').textContent = 'ليلة الجمعة';
+
+  const say = t => { msgEl.textContent = t; };
+  const render = pop => {
+    const lit = s.count === 0 ? 0 : ((s.count - 1) % N) + 1;
+    for (let i = 0; i < N; i++) $('b' + i).setAttribute('fill', i < lit ? 'url(#g1)' : 'url(#g0)');
+    if (pop && lit > 0) { const b = $('b' + (lit - 1)); b.classList.remove('pop'); b.getBoundingClientRect(); b.classList.add('pop'); }
+    countEl.textContent = fmt.format(s.count);
+    ofEl.textContent = s.goal ? 'من ' + fmt.format(s.goal) : 'بلا حد';
+    const p = s.goal ? Math.min(s.count / s.goal, 1) : 0;
+    arc.style.strokeDashoffset = String(C * (1 - p));
+    arc.style.opacity = p > 0 ? '1' : '0';
+    $('today').textContent = fmt.format(s.today);
+    $('total').textContent = fmt.format(s.total);
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(num(c.dataset.g) === s.goal)));
+  };
+
+  const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+
+  tap.addEventListener('click', () => {
+    rollDay();
+    s.count++; s.today++; s.total++;
+    save(); render(true);
+    if (s.goal && s.count === s.goal) {
+      tap.classList.add('done'); buzz([40, 60, 40]);
+      say('أتممت ' + fmt.format(s.goal) + ' صلاة على النبي ﷺ — تقبّل الله منك');
+    } else {
+      buzz(12);
+      if (s.count === 1) say('صلى الله عليه وسلم');
+      else if (s.count % N === 0) say('أتممت دورة كاملة من المسبحة');
+    }
+  });
+
+  $('undo').addEventListener('click', () => {
+    if (!s.count) return;
+    s.count--; s.today = Math.max(0, s.today - 1); s.total = Math.max(0, s.total - 1);
+    if (!s.goal || s.count < s.goal) tap.classList.remove('done');
+    save(); render(false); say('تم التراجع عن ضغطة');
+  });
+
+  let armed = null;
+  const resetBtn = $('reset');
+  const disarm = () => { clearTimeout(armed); armed = null; resetBtn.textContent = 'تصفير العدّاد'; resetBtn.classList.remove('warn'); };
+  resetBtn.addEventListener('click', () => {
+    if (!armed) {
+      resetBtn.textContent = 'متأكد؟ اضغط مرة ثانية'; resetBtn.classList.add('warn');
+      armed = setTimeout(disarm, 3000); return;
+    }
+    disarm(); s.count = 0; tap.classList.remove('done');
+    save(); render(false); say('بدأت من جديد — مجموع اليوم محفوظ');
+  });
+
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    s.goal = num(c.dataset.g);
+    tap.classList.toggle('done', !!s.goal && s.count >= s.goal);
+    save(); render(false);
+    say(s.goal ? 'هدفك ' + fmt.format(s.goal) + ' صلاة' : 'عدّ بلا حد');
+  }));
+
+  render(false);
+}
+</script>
+</body>
+</html>
